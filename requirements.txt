@@ -1,0 +1,3 @@
+Flask
+werkzeug
+qrcode==8.2

@@ -1,0 +1,12 @@
+
+services:
+  web:
+    build: .
+    container_name: kytech-employee-app
+    ports:
+      - "5001:5000"
+    volumes:
+      - ./database:/app/database
+      - ./uploads:/app/uploads
+    restart: unless-stopped
+

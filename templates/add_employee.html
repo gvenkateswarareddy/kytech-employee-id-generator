@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KYTECH - Add Employee</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>KYTECH</h1>
+    <p>Employee Registration</p>
+</header>
+
+<main class="container">
+
+    <h2>Add New Employee</h2>
+
+    <form action="/add-employee"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <label>Employee Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Designation</label>
+        <input type="text" name="designation" required>
+
+        <label>Department</label>
+        <input type="text" name="department" required>
+
+        <label>Joining Date</label>
+        <input type="date" name="joining_date" required>
+
+        <label>Employee Photograph</label>
+        <input type="file"
+               name="photo"
+               accept=".jpg,.jpeg,.png"
+               required>
+
+        <button type="submit">
+            Generate Employee ID
+        </button>
+
+    </form>
+
+</main>
+
+</body>
+</html>
+

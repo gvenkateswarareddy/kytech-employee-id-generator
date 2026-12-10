@@ -1,0 +1,52 @@
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+    color: #24344d;
+}
+
+header {
+    background: #10243d;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.container {
+    width: 80%;
+    max-width: 850px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.btn, button {
+    display: inline-block;
+    background: #10243d;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    margin: 10px 5px;
+}
+
+input {
+    display: block;
+    width: 95%;
+    padding: 12px;
+    margin: 10px 0 20px;
+}
+
+.id-card {
+    width: 320px;
+    padding: 25px;
+    margin: auto;
+    border: 2px solid #10243d;
+    border-radius: 12px;
+    text-align: center;
+}
+

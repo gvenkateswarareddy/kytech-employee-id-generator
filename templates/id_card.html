@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ company }} Employee ID Card</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/id_card.css') }}">
+</head>
+<body>
+<main class="card-page">
+    <article class="employee-card" aria-label="Koundinyasa employee ID card">
+        <p class="card-company" aria-label="Koundinyasa"><span>K</span>OUNDIN<span>Y</span>ASA</p>
+        <img class="card-photo" src="{{ url_for('uploaded_photo', filename=employee['photo']) }}"
+             alt="Employee portrait">
+        <h1>{{ employee['name'] }}</h1>
+        <p class="card-designation">{{ employee['designation'] }}</p>
+        <dl>
+            <div><dt>Employee ID :</dt><dd>{{ employee['employee_id'] }}</dd></div>
+        </dl>
+        <img class="card-qr" src="{{ url_for('employee_qr', employee_id=employee['employee_id']) }}"
+             alt="QR code containing the employee ID">
+    </article>
+    <nav class="card-actions" aria-label="ID card actions">
+        <a class="btn" href="{{ url_for('edit_employee', record_id=employee['id']) }}">Edit employee</a>
+        <button type="button" onclick="window.print()">Print / Save PDF</button>
+        <a class="btn" href="{{ url_for('home') }}">Back to Dashboard</a>
+    </nav>
+</main>
+</body>
+</html>

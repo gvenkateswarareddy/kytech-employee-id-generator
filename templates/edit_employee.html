@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Edit employee | {{ company }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header><h1>{{ company }}</h1></header>
+<main class="container">
+    <h2>Edit employee</h2>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    <form method="post" enctype="multipart/form-data">
+        <label for="employee-id">Employee ID</label>
+        <input id="employee-id" name="employee_id" value="{{ employee.employee_id }}" maxlength="48" required>
+        <label for="name">Full name</label>
+        <input id="name" name="name" value="{{ employee.name }}" maxlength="70" required>
+        <label for="designation">Designation</label>
+        <input id="designation" name="designation" value="{{ employee.designation }}" maxlength="70" required>
+        <label for="joining-date">Joining date</label>
+        <input id="joining-date" type="date" name="joining_date" value="{{ employee.joining_date }}" required>
+        <label for="photo">New employee photo (optional)</label>
+        <input id="photo" type="file" name="photo" accept=".jpg,.jpeg,.png">
+        <button type="submit">Save changes</button>
+        <a class="btn" href="{{ url_for('home') }}">Back to Dashboard</a>
+    </form>
+</main>
+</body>
+</html>

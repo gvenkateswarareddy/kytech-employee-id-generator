@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KYTECH Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>{{ company }}</h1>
+    <p>Employee ID Card Management System</p>
+</header>
+
+<main class="container">
+
+    <h2>Welcome to KYTECH</h2>
+
+    <a href="/add-employee" class="btn">
+        + Add Employee
+    </a>
+
+    <h2>Employee Records</h2>
+
+    {% for employee in employees %}
+
+        <div>
+            <h3>{{ employee['name'] }}</h3>
+
+            <p>Employee ID: {{ employee['employee_id'] }}</p>
+
+            <p>Department: {{ employee['department'] }}</p>
+
+            <a href="{{ url_for('view_id_card',
+                        employee_id=employee['employee_id']) }}">
+                View ID Card
+            </a>
+        </div>
+
+        <hr>
+
+    {% else %}
+
+        <p>No employees registered yet.</p>
+
+    {% endfor %}
+
+</main>
+
+</body>
+</html>
+

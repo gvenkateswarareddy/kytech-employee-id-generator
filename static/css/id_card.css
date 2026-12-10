@@ -1,0 +1,94 @@
+.card-page { padding: 2rem 1rem; text-align: center; }
+.employee-card {
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    container-type: inline-size;
+    width: min(100%, 21rem);
+    aspect-ratio: 53.98 / 85.60;
+    margin: 0 auto;
+    border-radius: 4%;
+    background: #f3f9ff;
+    color: #002038;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 .6rem 1.8rem #0b315333;
+}
+.employee-card::before, .employee-card::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    z-index: -1;
+}
+.employee-card::before {
+    top: 0;
+    height: 41%;
+    background: linear-gradient(145deg, #082444 25%, #103c72 54%, #009bdf 54%);
+    clip-path: polygon(0 0, 100% 0, 100% 36%, 0 100%);
+}
+.employee-card::after {
+    bottom: 0;
+    height: 19%;
+    background: linear-gradient(152deg, #00a0de 36%, #07264b 36% 67%, #0d579c 67%);
+    clip-path: polygon(0 55%, 100% 0, 100% 100%, 0 100%);
+}
+.card-company {
+    margin: 6cqw 8cqw 0;
+    text-align: left;
+    color: #d0e8f0;
+    font-size: 7.2cqw;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: .015em;
+    white-space: nowrap;
+}
+.card-company span {
+    color: #20b5e9;
+    background: linear-gradient(150deg, #81e8ff 5%, #25c6f4 45%, #007dc8 78%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.17em;
+}
+.card-photo {
+    box-sizing: border-box;
+    display: block;
+    width: 37cqw;
+    height: 37cqw;
+    object-fit: cover;
+    border: 1.2cqw solid #1161ac;
+    border-radius: 50%;
+    margin: 12cqw auto 4cqw;
+    background: #e3eef8;
+}
+.employee-card h1, .card-designation {
+    margin: 0 6cqw 2cqw;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+}
+.employee-card h1 { font-size: 4.7cqw; font-weight: 600; text-transform: uppercase; }
+.card-designation { font-size: 5.1cqw; font-weight: 600; letter-spacing: .015em; }
+.employee-card dl {
+    margin: 4cqw 6cqw 0;
+    font-size: 5.1cqw;
+    font-weight: 600;
+    letter-spacing: .015em;
+    overflow-wrap: anywhere;
+}
+.employee-card dl div { margin: 1cqw 0; }
+.employee-card dt, .employee-card dd { display: inline; margin: 0; }
+.employee-card dt { margin-right: .3em; font-weight: inherit; }
+.card-qr { display: block; width: 24cqw; height: 24cqw; margin: 3cqw auto 0; }
+.card-actions { margin-top: 1rem; }
+@media print {
+    body { background: white; }
+    .card-page { padding: 0; }
+    .card-actions { display: none; }
+    .employee-card {
+        width: 53.98mm;
+        box-shadow: none;
+        break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
